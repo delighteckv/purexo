@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --radius: 0.25rem;
+}
+
+:root {
+  color-scheme: light;
+  --background: #fbf6ec;
+  --foreground: #261d1b;
+  --card: #f4ecdc;
+  --card-foreground: #261d1b;
+  --primary: #f83600;
+  --primary-foreground: #261d1b;
+  --muted: #f2eadb;
+  --muted-foreground: #6c5f58;
+  --border: #d8cbb5;
+  --ring: #f83600;
+  --accent: #ffb39a;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--background); }
+body { margin: 0; background: var(--background); color: var(--foreground); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.55; }
+html[lang='mr-IN'] body, html[lang='mr-IN'] .display { font-family: var(--font-noto-devanagari), sans-serif; }
+::selection { background: #f83600; color: #261d1b; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #f83600; outline-offset: 3px; }
+.wrap { width: min(100% - 40px, 1280px); margin-inline: auto; }
+.display { font-family: var(--font-serif); letter-spacing: -0.045em; font-weight: 450; line-height: 1.04; }
+.eyebrow { color: #72582e; font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.brass-rule { display: inline-block; width: 42px; border-top: 1px solid #f83600; vertical-align: middle; }
+.image-circle { border-radius: 50% 50% 48% 52% / 49% 45% 55% 51%; overflow: hidden; }
+.image-circle img { width: 100%; height: 100%; object-fit: cover; }
+.btn-primary, .btn-secondary { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .55rem; padding: .8rem 1.2rem; font-weight: 700; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+.btn-primary { background: #f83600; color: #261d1b; }
+.btn-primary:hover { background: #4e374f; color: #fbf6ec; transform: translateY(-2px); }
+.btn-secondary { border: 1px solid #f83600; color: #4e374f; }
+.btn-secondary:hover { background: #f2eadb; }
+.editorial-link { text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.editorial-link:hover { color: #f83600; }
+input, textarea, select { width: 100%; min-height: 48px; border: 1px solid #b9aa92; border-radius: 0; background: #fffdf8; color: #261d1b; padding: .7rem .8rem; }
+input[type='checkbox'], input[type='radio'] { width: 1.25rem; min-width: 1.25rem; min-height: 1.25rem; height: 1.25rem; padding: 0; }
+textarea { min-height: 120px; resize: vertical; }
+label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: .4rem; }
+@keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+.reveal { animation: reveal .65s cubic-bezier(.2,.7,.2,1) both; }
+.featured-hero { min-height: min(78svh, 900px); }
+.featured-hero__scrim { --hero-overlay: 38 29 27; background: linear-gradient(90deg, rgb(var(--hero-overlay) / .86) 0%, rgb(var(--hero-overlay) / .62) 48%, rgb(var(--hero-overlay) / .12) 100%), linear-gradient(0deg, rgb(var(--hero-overlay) / .55), transparent 42%); }
+@keyframes hero-fade { from { opacity: .6; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
+@keyframes hero-copy { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.animate-hero-fade { animation: hero-fade 1s cubic-bezier(.2,.7,.2,1) both; }
+.animate-hero-copy { animation: hero-copy .6s .08s cubic-bezier(.2,.7,.2,1) both; }
+@media (max-width: 767px) { .featured-hero { min-height: max(72svh, 680px); } .featured-hero__scrim { background: linear-gradient(0deg, rgb(var(--hero-overlay) / .9) 0%, rgb(var(--hero-overlay) / .5) 62%, rgb(var(--hero-overlay) / .2) 100%); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@media print { header, footer, .no-print, button { display: none !important; } body { background: white; color: black; } }

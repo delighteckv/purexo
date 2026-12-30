@@ -1,0 +1,6 @@
+import type { Metadata } from 'next'
+import { ContentPage } from '@/components/content-page'
+import { SiteFrame } from '@/components/site-frame'
+import { business } from '@/lib/site-content'
+export const metadata: Metadata = { title: 'Catering Service Areas in Pune & PCMC', description: 'See the proposed coverage area for Purexo Catering Services: Pune and Pimpri-Chinchwad (PCMC), Maharashtra.', alternates: { canonical: '/service-areas' } }
+export default function ServiceAreasPage() { return <SiteFrame><ContentPage eyebrow="Where we plan to serve" title="Pune and Pimpri-Chinchwad." intro={`The proposed service area for ${business.name} is Pune and Pimpri-Chinchwad (PCMC), Maharashtra. Coverage is draft information and must be confirmed by the owner before publication.`} sections={[{ title: 'Venue area matters', body: 'Include the venue area in your enquiry. Travel, access, loading arrangements and available facilities can affect event logistics.' }, { title: 'One useful coverage page', body: 'This page covers Pune and PCMC together. Neighbourhood-specific pages will only be added when there is genuine, useful local information to share.' }]} image="/images/corporate-buffet.png" imageAlt="Buffet serving arrangement at a sample event" cta="Ask about your venue" /></SiteFrame> }
